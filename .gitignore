@@ -1,0 +1,23 @@
+# starter-kit files are Flam's and are not redistributed
+partA/data/eng_sample.txt
+partA/data/hin_sample.txt
+partA/data/special.txt
+*.pdf
+REPORT_v0.md
+bench/
+corpus_sample/
+
+# corpora are rebuilt by prepare_corpus.py; keep stats.json (sizes + sha256)
+partA/data/corpus/**/*.txt
+
+# local stuff
+.venv/
+__pycache__/
+*.pyc
+CLAUDE.md
+
+# working notes that must never be committed
+fertility.py
+CLAUDE_TASK*.md
+NOTEBOOK_checklist.md
+tmp_check/
