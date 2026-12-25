@@ -50,7 +50,9 @@ warning goes and the counts are unchanged at two decimals on these corpora.
 
 95% intervals are within about ±2% of each value (e.g. SmolLM3 Hindi, IN22-Conv:
 2.27x [2.24, 2.30]); the domain difference (IN22-Conv vs NTREX, up to 16%) is far larger than
-sampling noise.
+sampling noise. Each interval comes from re-drawing the 1,503 sentences with replacement 2,000
+times and keeping the middle 95% of the results: a different sample of sentences would move
+these numbers by about 2% at most, while switching from conversation to news moves them up to 16%.
 
 **Findings.**
 
@@ -106,6 +108,23 @@ the reverse within 3.8%) converts parity into GPU-seconds per request. SmolLM3, 
 - Reading the prompt is cheap (0.14 ms per token); **the reply language decides most of the cost.**
 - With the Llama-3 tokenizer, a long Hindi request (4,387 tokens) exceeds `max_model_len`
   4,096 while the same English request needs 2,100: Indic users hit the context limit first.
+
+### How the cost model works, from first principles
+
+A request costs two kinds of GPU work. **Reading the prompt** happens all at once: 0.1396 ms per
+prompt token (time to first token / prompt length in bench_log.csv). **Writing the reply**
+happens one token at a time, and every step re-reads the 8.4 GB of weights plus every running
+request's KV cache at an effective 195 GB/s (fitted on the same log; one request alone gives
+8.4 GB / 195 GB/s = 43 ms per step, and the log's batch-1 step is 43.5 ms). Requests running
+together share each step, so a batch's time is divided by how many requests fit.
+
+Chat example (Llama-3 tokenizer): English is a 360-token prompt and a 200-token reply. Hindi
+needs 2.27x the tokens for the same sentences, so the question grows to 136 tokens (prompt 436)
+and the reply to 454. Both run 64 at a time; per request English costs 0.238 s and Hindi
+0.543 s: **2.28x**, mostly because the reply takes 454 steps instead of 200, each a little
+slower (bigger KV caches to read). Kannada needs 7.97x: prompt 778, reply 1,595, so each
+request's KV cache reaches ~272 MB, only 44 fit, and every step is slower: 3.148 s per request,
+**13.22x** for 7.97x the tokens.
 
 Assumptions (labelled in `cost_model.py`): request shapes; system prompt kept in English and
 not prefix-cached (prefix caching would make it nearly free); batches of one language at a

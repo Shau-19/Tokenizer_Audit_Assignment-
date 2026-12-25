@@ -24,7 +24,9 @@ Base command (called `BASE` below):
 
 The code bugs are real but together move the result by under 4%, and in the direction of
 a *bigger* gap. The 5.89x comes from the tokenizer choice and the per-word measure
-(C2, and REPORT claims below).
+(C2, and REPORT claims below). In plain words: fixing every bug moves 5.89x to 6.11x; the "6x"
+comes from *what* the script measured (GPT-2 tokens per word, on two files that aren't
+translations of each other), not from a typo in the code.
 
 ---
 

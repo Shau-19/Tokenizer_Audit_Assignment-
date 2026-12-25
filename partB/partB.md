@@ -7,12 +7,26 @@ All numbers from:
 which reads every model and hardware value from `model_spec.md` (nothing typed in).
 Full output: `results.md`.
 
-**In short.** Each request in progress keeps a KV cache (about 0.11 MB per token) in the GPU's
-free memory. Only 25 long requests fit at once (B1). Above that, vLLM throws requests out and
-redoes their work later, so batches of 32 and 48 get *slower* (B2); capping at 24 fixes that.
-The report's "throughput" counted prompt tokens read as if they were output; real output for
-24 long requests is ~201 tok/s, not ~1,600, and batch 48 gives ~162, not ~3,200 (B3). The
-preemption counter would confirm all of this (B4).
+## The picture, from first principles
+
+**The shelf.** The L4 has 24 GB. vLLM may use 92% of it (22.08 GB). The model's weights take
+8.4 GB (4.2B numbers x 2 bytes each) and runtime overhead about 1.6 GB, which leaves
+**12.08 GB** for the KV cache: the notes every running request keeps.
+
+**One token's notes.** For every token a request has seen, the model keeps notes so later tokens
+can look back at it: at each of 28 layers a key and a value, each 8 heads x 128 numbers, at
+2 bytes per number. 2 x 28 x 8 x 128 x 2 = **114,688 bytes** (about 0.11 MB).
+
+**How many requests fit.** A long request holds 3,584 prompt + 512 reply = 4,096 tokens of notes:
+4,096 x 114,688 B = 469.8 MB. 12.08 GB / 469.8 MB = 25.7, so **25 fit** (B1).
+
+**What happens past 25.** vLLM throws some requests' notes away and redoes their prompts later.
+That is wasted work, so batches of 32 and 48 get *slower* (B2). Capping at 24 makes the extra
+requests wait in line instead: +23.8% at batch 48.
+
+**What users actually get.** Only generated tokens count: 24 x 512 / 61.16 s = **201 tok/s** at
+batch 24, not the ~1,600 the counter shows, because the counter also counts the prompt tokens
+read (B3). Batch 48 gives ~162, not ~3,200. The preemption counter would confirm it (B4).
 
 ## B1. KV-cache bytes per token and max concurrent sequences
 

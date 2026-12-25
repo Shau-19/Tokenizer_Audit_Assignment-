@@ -3,7 +3,8 @@
 **Decision: (b), one small rewriter (up to 1B: a shared base plus one adapter per language),
 trained on casual rewrites written by a large open model on the A100.** Prompting (c) is the
 baseline it must beat. Facts (numbers, dates, names, statuses) are masked as placeholders and
-restored after rewriting, so the rewriter cannot change them.
+restored after rewriting, so the rewriter can't alter them; negations can't be masked, so
+the blind tests check those.
 
 **Why.** Prompting a 4B model may not hold a casual register in lower-resource languages, and
 launching only my reviewer's two languages doesn't answer the ask. No API, but the A100 runs

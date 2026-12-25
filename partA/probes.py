@@ -4,6 +4,7 @@
     python probes.py --tokenizer o200k_base
 """
 import argparse
+import sys
 import unicodedata
 
 from fertility_audit import load_tokenizer
@@ -20,6 +21,8 @@ def read(path):
 
 
 def main():
+    # Hindi in the output crashes a Windows pipe that defaults to cp1252
+    sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--eng", default="data/eng_sample.txt")
     ap.add_argument("--hin", default="data/hin_sample.txt")
