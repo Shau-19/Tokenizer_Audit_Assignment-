@@ -1,0 +1,60 @@
+{
+  "source": "in22conv",
+  "files": {
+    "eng": "hf://datasets/mteb/IN22-Conv/test.parquet [eng_Latn]",
+    "hin": "hf://datasets/mteb/IN22-Conv/test.parquet [hin_Deva]",
+    "kan": "hf://datasets/mteb/IN22-Conv/test.parquet [kan_Knda]",
+    "tam": "hf://datasets/mteb/IN22-Conv/test.parquet [tam_Taml]",
+    "tel": "hf://datasets/mteb/IN22-Conv/test.parquet [tel_Telu]"
+  },
+  "rows_raw": 1503,
+  "rows_dropped_empty": 0,
+  "rows": 1503,
+  "per_language": {
+    "eng": {
+      "words": 14849,
+      "graphemes": 79924,
+      "bytes": 79924,
+      "nfc_changed": 0,
+      "rows_with_joiners": 0,
+      "duplicate_rows": 6,
+      "sha256": "3a81d126557d4577025d68aa921cf24e4d729af1bba7b5692482c808774936d9"
+    },
+    "hin": {
+      "words": 16380,
+      "graphemes": 52370,
+      "bytes": 204632,
+      "nfc_changed": 0,
+      "rows_with_joiners": 0,
+      "duplicate_rows": 6,
+      "sha256": "bbce8ed9d7ed128c9655528628ad6cc3c63513912a5ab681f35a07e53db98412"
+    },
+    "kan": {
+      "words": 10820,
+      "graphemes": 53685,
+      "bytes": 229837,
+      "nfc_changed": 4,
+      "rows_with_joiners": 536,
+      "duplicate_rows": 4,
+      "sha256": "6e1996ba192b931c12dfa5898121b150c839e9e3532d41aab6b2108b97a47c4c"
+    },
+    "tam": {
+      "words": 10576,
+      "graphemes": 59705,
+      "bytes": 258888,
+      "nfc_changed": 0,
+      "rows_with_joiners": 0,
+      "duplicate_rows": 11,
+      "sha256": "6c69e71485250edd28463bf796d7a51d05170f2ba1c2888436873a15e8e61de6"
+    },
+    "tel": {
+      "words": 10393,
+      "graphemes": 43611,
+      "bytes": 207661,
+      "nfc_changed": 1,
+      "rows_with_joiners": 94,
+      "duplicate_rows": 8,
+      "sha256": "187c028b544a8661d670e7ff6bdd5c1411f29703a94251e1916b67bd837c5e3e"
+    }
+  }
+}
